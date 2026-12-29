@@ -1,0 +1,204 @@
+{
+  "project_metadata": {
+    "ecosystem_name": "Hover Tower & Hover Taxi UAM Ecosystem",
+    "organization": "Space Hover",
+    "founder": "Jamal Asraf D",
+    "headquarters_region": "Chennai / Mamallapuram, Tamil Nadu, India",
+    "document_version": "2.0.0",
+    "last_updated": "2026-12-29",
+    "strategic_focus": "End-to-end Autonomous Urban Air Mobility (UAM) integrating hybrid eVTOL vehicles, vertical ISS-style docking towers, and radar-guided UTM.",
+    "regulatory_framework": [
+      "DGCA (Directorate General of Civil Aviation) - eVTOL & Vertiport Regulations",
+      "IN-SPACe Technology Adoption Framework (Cold-gas RCS & autonomous docking R&D)"
+    ]
+  },
+  "hover_taxi": {
+    "vehicle_id": "SH-HT-01",
+    "official_name": "Hover Taxi",
+    "classification": "Hybrid Electric VTOL (eVTOL) with Cold-Gas RCS Vernier System",
+    "payload_and_range": {
+      "target_role": "Light-to-medium short-range urban hops",
+      "passenger_capacity": "1 Safety Pilot + 2 to 4 Passengers",
+      "cargo_capacity_kg": "400 - 500",
+      "range_km": "100 - 200",
+      "heavy_load_note": "Pure battery-electric is reserved for light/medium hops; heavy multi-tonne cargo requires hybrid-electric turbogenerator or hydrogen fuel-cell scaling to avoid dead-mass battery penalties."
+    },
+    "propulsion_system": {
+      "primary_lift_and_cruise": {
+        "type": "Gimbaled Tilting Electric Motors",
+        "count": 4,
+        "configuration": "Multi-axis vectoring outrigger pods",
+        "role": "Sustained vertical takeoff, hover, transition, and forward cruise",
+        "redundancy": "Independent ESC/motor controllers and isolated power buses per pod"
+      },
+      "auxiliary_rcs": {
+        "type": "Compressed-Air Cold-Gas Thrusters",
+        "tank_count": 1,
+        "tank_type": "Carbon Fiber Overwrapped Pressure Vessel (COPV)",
+        "target_pressure_bar": 300,
+        "nozzle_count": 6,
+        "nozzle_arrangement": "Perimeter-mounted solenoid micro-nozzles (pitch, roll, yaw, lateral nudge)",
+        "role": "Short-burst attitude stabilization, instantaneous wind-gust rejection, and final 1m docking alignment (never continuous lift)"
+      }
+    },
+    "power_and_thermal": {
+      "battery_architecture": "Modular lithium-ion pack integrated into central structural chassis",
+      "charging_interface": "Recessed high-voltage DC contact pins inside underbody docking ring",
+      "thermal_management": "Active forced-air/liquid cooling loop coupled directly to Hover Tower dock manifold during high-rate charging"
+    },
+    "docking_interface": {
+      "standard": "ISS-Inspired International Docking System (IDS) Scaled Interface",
+      "mount_location": "Underbody / Bottom center of fuselage",
+      "components": [
+        "Self-centering guide petals",
+        "Soft-capture electromagnetic/mechanical latch ring",
+        "Redundant hard-capture structural locking hooks",
+        "Recessed HVDC charging pins and liquid-coolant quick-disconnects"
+      ]
+    },
+    "avionics_and_autonomy": {
+      "flight_control": "On-board redundant GNC computer running Kalman sensor fusion",
+      "sensor_suite": [
+        "Dual IMU",
+        "RTK-GPS",
+        "Downward Stereo Vision & IR AprilTag Fiducial Markers",
+        "Short-range LiDAR",
+        "mmWave Radar"
+      ],
+      "link_loss_fail_safe": "Independent edge autonomy handles go-arounds, hold patterns, or emergency diversions if ground telemetry drops"
+    }
+  },
+  "hover_tower": {
+    "official_name": "Hover Tower",
+    "network_configuration": "5-Tower Intertwined Urban Vertiport Grid",
+    "fleet_to_port_ratio": {
+      "active_fleet_capacity_per_hub": "20 - 30 Hover Taxis",
+      "active_docking_and_charging_bays": "10 - 15 ISS-style vertical ports",
+      "target_turnaround_minutes": "15 - 20"
+    },
+    "architectural_zones": {
+      "zone_1_base_and_shaft": {
+        "name": "Flared Base & Intertwined Structural Shaft",
+        "design_style": "Helical concrete-and-steel ribbons twisting upward around a hollow shear core",
+        "engineering_purpose": "Transfers vertical and torsional wind loads symmetrically into foundation piles; eliminates slender-mast cantilever sway",
+        "internal_systems": [
+          "Twin high-speed elevators (crew, maintenance, office staff)",
+          "Isolated HVDC power busbars",
+          "Chilled liquid-coolant loops",
+          "Compressed-air supply mains (300-bar COPV refill lines)"
+        ]
+      },
+      "zone_2_docking_ring": {
+        "name": "Lower Perimeter ISS-Style Docking & Charging Ring",
+        "structural_isolation": "Fire- and blast-rated concrete slab completely isolated from office core and roof deck",
+        "safety_systems": [
+          "Dedicated deluge water/foam fire suppression",
+          "Active off-board liquid cooling manifolds",
+          "Emergency thermal-runaway pack isolation"
+        ],
+        "docking_hardware": "10 - 15 protruding horizontal IDS-style mating ports with telescopic robotic capture arms"
+      },
+      "zone_3_office_core": {
+        "name": "Hourglass Office & Maintenance Core",
+        "layout": "Multi-story mid-tower flared volume linked by intertwined spiral staircases",
+        "facilities": [
+          "Engineering & flight operations offices",
+          "Glass meeting pods",
+          "Pilot shift & passenger lounges",
+          "Maintenance switching & diagnostic bays"
+        ]
+      },
+      "zone_4_rooftop_deck": {
+        "name": "Open-Sky Rooftop Landing Deck & UTM Command Dome",
+        "aerodynamics": "Completely open to the sky to eliminate ceiling effect and rotor downwash recirculation",
+        "primary_use": "Passenger takeoff, landing, and pilot shift changes",
+        "command_dome_systems": [
+          "Short-range phased-array / mmWave radar",
+          "ADS-B / Remote ID transceivers",
+          "Automated fleet routing & docking slot scheduler"
+        ]
+      }
+    }
+  },
+  "operations_and_workflows": {
+    "hybrid_crew_model": {
+      "passenger_legs": "Supervised autonomous flight with onboard safety/passive pilot",
+      "unmanned_legs": "100% unmanned autonomous repositioning, docking, charging, and COPV air refill"
+    },
+    "vertical_docking_sequence": [
+      {
+        "step": 1,
+        "phase": "Open-Sky Disembarkation",
+        "action": "Hover Taxi lands on open-sky rooftop deck; passengers and safety pilot disembark into the Hourglass Office Core."
+      },
+      {
+        "step": 2,
+        "phase": "Unmanned Descent & Approach",
+        "action": "AI takes full control; radar/UTM assigns an open bay on the lower perimeter docking ring; Hover Taxi holds a stable level hover adjacent to the port using rotors and 6x cold-gas RCS micro-nozzles."
+      },
+      {
+        "step": 3,
+        "phase": "Robotic Soft Capture & Rotor Cutoff",
+        "action": "Short telescopic robotic capture arm extends from the tower wall, engages the underbody IDS ring via guide petals, locks soft capture, and triggers primary rotor shutdown."
+      },
+      {
+        "step": 4,
+        "phase": "90-Degree Vertical Stowage & Turnaround",
+        "action": "Robotic arm smoothly rotates the Hover Taxi 90 degrees sideways flush against the tower wall; hard-capture hooks engage HVDC fast charging, active liquid cooling, and 300-bar COPV air refill."
+      },
+      {
+        "step": 5,
+        "phase": "Release & Launch",
+        "action": "Upon 100% charge/refill, the arm rotates the vehicle back to level, releases capture locks, and the Hover Taxi autonomously ascends to the rooftop deck for the next pilot and passenger leg."
+      }
+    ],
+    "alternative_transfer_option": "Flush hydraulic scissor-lifts or mechanical rail carousels on the roof deck for maintenance movement (strictly no hovering underneath solid roof overhangs)."
+  },
+  "implementation_roadmap_tamil_nadu": [
+    {
+      "phase": 1,
+      "title": "Simulation, CAD & Benchtop Docking",
+      "timeline": "Months 1 - 6",
+      "location": "DSCET / Mamallapuram / Chennai",
+      "deliverables": [
+        "Digital twin of a 5-tower corridor (Mamallapuram / ECR / Chennai)",
+        "3D CAD & FEA of IDS docking ring and single-COPV 6-nozzle RCS manifold (Onshape / Solid Edge / Abaqus)",
+        "Closed-loop docking and RCS vernier firmware",
+        "3D-printed benchtop scaled IDS docking ring with spring-loaded guide petals and magnetic alignment pins"
+      ]
+    },
+    {
+      "phase": 2,
+      "title": "Scale Hardware Network",
+      "timeline": "Months 6 - 18",
+      "deliverables": [
+        "1:5 or 1:10 scale demonstrator (1 mini Hover Tower docking port + 1 autonomous Hover Taxi drone with pneumatic/CO2 test valve)",
+        "100 repeatable autonomous dock-charge-release cycles"
+      ],
+      "target_grants_and_incubators": [
+        "iTNT Hub (Chennai)",
+        "StartupTN (TANSEED)",
+        "MSME Idea Hackathon / TIDE 2.0",
+        "IIT Madras Research Park / DSCET innovation funds"
+      ]
+    },
+    {
+      "phase": 3,
+      "title": "Cargo & Industrial Dual-Use Pivot",
+      "timeline": "Years 2 - 3",
+      "strategy": "Deploy turnkey autonomous Hover Tower docking hubs and fleet software for unmanned medical/industrial cargo across private campuses and industrial belts (ECR / Sriperumbudur / Hosur) to build flight heritage and revenue prior to manned passenger certification."
+    },
+    {
+      "phase": 4,
+      "title": "Full-Scale Passenger Hub & Commercial Network",
+      "timeline": "2028+",
+      "strategy": "Partner with TIDCO aerospace corridors (Chennai / Coimbatore / Hosur) for DGCA type certification of the full-scale Hover Taxi and intertwined 5-tower commercial vertiport grid."
+    }
+  ],
+  "workspace_management_stack": {
+    "master_specs_and_media": "Google Drive (5 TB) + Google Docs & Sheets",
+    "wiki_sops_and_daily_logs": "Obsidian (offline/lightweight) or Notion (Education/Free)",
+    "code_firmware_and_schemas": "GitHub (Student Developer Pack) with Git LFS",
+    "cloud_cad_collaboration": "Onshape (Education)"
+  }
+}
